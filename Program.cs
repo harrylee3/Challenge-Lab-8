@@ -17,7 +17,21 @@ static void MinimumPossibleLength(string methodInput)
 {
     while (methodInput.Contains("AB") || methodInput.Contains("CD"))
     {
-        methodInput = methodInput.Replace("AB", string.Empty).Replace("CD", string.Empty);
+        //methodInput = methodInput.Replace("AB", string.Empty).Replace("CD", string.Empty);
+
+        for (int i = 0; i < methodInput.Length - 1; i++)
+        {
+            if (methodInput[i] == 'A' && methodInput[i + 1] == 'B')
+            {
+                methodInput = methodInput.Remove(i, 2);
+                break;
+            }
+            else if (methodInput[i] == 'C' && methodInput[i + 1] == 'D')
+            {
+                methodInput = methodInput.Remove(i, 2);
+                break;
+            }
+        }
     }
     Console.WriteLine($"Minimum possible input length is {methodInput.Length} characters long.");
 }

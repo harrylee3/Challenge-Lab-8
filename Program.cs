@@ -4,34 +4,33 @@
 
 string input = "ABFCACDB";
 
-if (input.Contains("AB") || input.Contains("CD"))
-{
-    MinimumPossibleLength(input);
-}
-else
-{
-    Console.WriteLine($"Input length is {input.Length} characters long.");
-}
+MinimumPossibleLength(input);
 
 static void MinimumPossibleLength(string methodInput)
 {
-    while (methodInput.Contains("AB") || methodInput.Contains("CD"))
+    int previousLength = methodInput.Length;
+    do
     {
-        //methodInput = methodInput.Replace("AB", string.Empty).Replace("CD", string.Empty);
+        previousLength = methodInput.Length;
+        methodInput = methodInput.Replace("AB", string.Empty).Replace("CD", string.Empty);
+    }
+    while (methodInput.Length != previousLength);
+    
 
-        for (int i = 0; i < methodInput.Length - 1; i++)
+    /*
+    for (int i = 0; i < methodInput.Length - 1; i++)
+    {
+        if (methodInput[i] == 'A' && methodInput[i + 1] == 'B')
         {
-            if (methodInput[i] == 'A' && methodInput[i + 1] == 'B')
-            {
-                methodInput = methodInput.Remove(i, 2);
-                break;
-            }
-            else if (methodInput[i] == 'C' && methodInput[i + 1] == 'D')
-            {
-                methodInput = methodInput.Remove(i, 2);
-                break;
-            }
+            methodInput = methodInput.Remove(i, 2);
+            i = 0;
+        }
+        else if (methodInput[i] == 'C' && methodInput[i + 1] == 'D')
+        {
+            methodInput = methodInput.Remove(i, 2);
+            i = 0;
         }
     }
+    */
     Console.WriteLine($"Minimum possible input length is {methodInput.Length} characters long.");
 }
